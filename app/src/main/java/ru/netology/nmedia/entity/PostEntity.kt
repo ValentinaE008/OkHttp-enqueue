@@ -1,0 +1,36 @@
+package ru.netology.nmedia.entity
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import ru.netology.nmedia.dto.Post
+
+@Entity
+data class PostEntity(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long,
+    val author: String,
+  //  val authorAvatar: String,
+    val content: String,
+    val published: String,
+    val likedByMe: Boolean,
+    val likes: Int = 0,
+) {
+    var video: String = TODO("initialize me")
+    var looks: Long = TODO("initialize me")
+    var shares: Long = TODO("initialize me")
+
+    fun toDto() = Post(id, author, content, published, likedByMe, likes)
+
+    companion object {
+        fun fromDto(dto: Post) =
+            PostEntity(
+                dto.id,
+                dto.author,
+                dto.published,
+                dto.content,
+                dto.likedByMe,
+                dto.likes
+            )
+
+    }
+}
